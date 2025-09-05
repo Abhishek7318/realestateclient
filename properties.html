@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Properties | TerraVista Lands</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e67e22;
+            --accent: #16a085;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #d35400;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1419064642531-e575728abf48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 10rem 0 5rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+        
+        .breadcrumb li {
+            margin: 0 0.5rem;
+        }
+        
+        .breadcrumb li:after {
+            content: '/';
+            margin-left: 1rem;
+            color: #ccc;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: '';
+            margin: 0;
+        }
+        
+        .breadcrumb a {
+            color: #ccc;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Filters Section */
+        .filters {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin: -2rem auto 3rem;
+            position: relative;
+            z-index: 100;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .filter-group {
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .filter-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+        }
+        
+        .filter-range {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .range-value {
+            min-width: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .filter-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Properties Grid */
+        .properties {
+            padding: 3rem 0 5rem;
+        }
+        
+        .properties-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .properties-count {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .sort-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            background: white;
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .property-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        .property-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .property-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .property-card:hover .property-img img {
+            transform: scale(1.1);
+        }
+        
+        .property-content {
+            padding: 1.5rem;
+        }
+        
+        .property-price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .property-address {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .property-address i {
+            margin-right: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .property-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .property-detail {
+            display: flex;
+            align-items: center;
+        }
+        
+        .property-detail i {
+            margin-right: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .property-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0.3rem;
+            border-radius: 4px;
+            background: white;
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .pagination-item:hover,
+        .pagination-item.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Featured Property */
+        .featured-property {
+            background: linear-gradient(to right, var(--primary), #34495e);
+            padding: 5rem 0;
+            color: white;
+            margin: 5rem 0;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .featured-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .featured-content {
+            padding-right: 2rem;
+        }
+        
+        .featured-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .featured-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .featured-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .featured-detail {
+            display: flex;
+            align-items: center;
+        }
+        
+        .featured-detail i {
+            margin-right: 0.8rem;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .featured-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+            margin-top: 10px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .featured-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-content {
+                padding-right: 0;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: var(--shadow);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                padding: 0.8rem 2rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .properties-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Terra<span>Vista</span></a>
+            <nav>
+                <ul id="mobile-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties.html" class="active">Properties</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <!-- <li><a href="blog.html">Resources</a></li> -->
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Find Your Perfect Land</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Properties</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters">
+        <div class="container">
+            <form id="filterForm">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="location">Location</label>
+                        <select id="location" class="filter-select">
+                            <option value="">Any Location</option>
+                            <option value="lake">Lakeside</option>
+                            <option value="mountain">Mountain</option>
+                            <option value="forest">Forest</option>
+                            <option value="rural">Rural</option>
+                            <option value="coastal">Coastal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="price">Price Range</label>
+                        <div class="filter-range">
+                            <input type="range" id="price" min="0" max="1000000" step="50000" value="500000" class="filter-range-input">
+                            <span id="priceValue" class="range-value">$500,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="size">Size (acres)</label>
+                        <select id="size" class="filter-select">
+                            <option value="">Any Size</option>
+                            <option value="0-5">0 - 5 acres</option>
+                            <option value="5-10">5 - 10 acres</option>
+                            <option value="10-20">10 - 20 acres</option>
+                            <option value="20+">20+ acres</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="type">Property Type</label>
+                        <select id="type" class="filter-select">
+                            <option value="">Any Type</option>
+                            <option value="residential">Residential</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="agricultural">Agricultural</option>
+                            <option value="recreational">Recreational</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button type="submit" class="btn">Apply Filters</button>
+                    <button type="reset" class="btn btn-outline">Reset</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="properties">
+        <div class="container">
+            <div class="properties-header">
+                <div class="properties-count">Showing <span id="propertyCount">12</span> Properties</div>
+                <div class="properties-sort">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort" class="sort-select">
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="size">Size</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="properties-grid">
+                <!-- Property 1 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <span class="property-badge">Featured</span>
+                        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Lakeside Property">
+                    </div>
+                    <div class="property-content">
+                        <h3>Lakeside Retreat</h3>
+                        <p class="property-price">$125,000</p>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Lake Serene, CO</span>
+                        </div>
+                        <p>Beautiful 5-acre property with lake access and stunning views.</p>
+                        <div class="property-details">
+                            <div class="property-detail">
+                                <i class="fas fa-expand"></i>
+                                <span>5 acres</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>300 ft frontage</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Lake access</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-tree"></i>
+                                <span>Wooded</span>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <a href="property-detail.html" class="btn">View Details</a>
+                            <button class="btn-outline">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Mountain View Property">
+                    </div>
+                    <div class="property-content">
+                        <h3>Mountain View Parcel</h3>
+                        <p class="property-price">$89,500</p>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Rocky Mountains, CO</span>
+                        </div>
+                        <p>10 acres with breathtaking mountain views and easy access to hiking trails.</p>
+                        <div class="property-details">
+                            <div class="property-detail">
+                                <i class="fas fa-expand"></i>
+                                <span>10 acres</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-mountain"></i>
+                                <span>Mountain views</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-hiking"></i>
+                                <span>Trail access</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-road"></i>
+                                <span>Road frontage</span>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <a href="property-detail.html" class="btn">View Details</a>
+                            <button class="btn-outline">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Forest Property">
+                    </div>
+                    <div class="property-content">
+                        <h3>Secluded Forest Lot</h3>
+                        <p class="property-price">$67,800</p>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Pine Forest, WA</span>
+                        </div>
+                        <p>Private 8-acre wooded property perfect for a quiet retreat or cabin build.</p>
+                        <div class="property-details">
+                            <div class="property-detail">
+                                <i class="fas fa-expand"></i>
+                                <span>8 acres</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-tree"></i>
+                                <span>Heavily wooded</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Private</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-water"></i>
+                                <span>Stream</span>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <a href="property-detail.html" class="btn">View Details</a>
+                            <button class="btn-outline">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 4 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <span class="property-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1419064642531-e575728abf48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Coastal Property">
+                    </div>
+                    <div class="property-content">
+                        <h3>Coastal Bluff Parcel</h3>
+                        <p class="property-price">$245,000</p>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Ocean Cliff, CA</span>
+                        </div>
+                        <p>Stunning 3-acre coastal property with panoramic ocean views and beach access.</p>
+                        <div class="property-details">
+                            <div class="property-detail">
+                                <i class="fas fa-expand"></i>
+                                <span>3 acres</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-water"></i>
+                                <span>Ocean front</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-umbrella-beach"></i>
+                                <span>Beach access</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-home"></i>
+                                <span>Build ready</span>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <a href="property-detail.html" class="btn">View Details</a>
+                            <button class="btn-outline">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 5 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Farmland Property">
+                    </div>
+                    <div class="property-content">
+                        <h3>Agricultural Land</h3>
+                        <p class="property-price">$150,000</p>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Green Valley, IA</span>
+                        </div>
+                        <p>20 acres of fertile farmland with water rights and excellent soil quality.</p>
+                        <div class="property-details">
+                            <div class="property-detail">
+                                <i class="fas fa-expand"></i>
+                                <span>20 acres</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-tractor"></i>
+                                <span>Farmland</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-tint"></i>
+                                <span>Water rights</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-road"></i>
+                                <span>Highway access</span>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <a href="property-detail.html" class="btn">View Details</a>
+                            <button class="btn-outline">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 6 -->
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="https://images.unsplash.com/photo-1472289065668-ce650ac443d2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Desert Property">
+                    </div>
+                    <div class="property-content">
+                        <h3>Desert Oasis</h3>
+                        <p class="property-price">$75,000</p>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sun Valley, AZ</span>
+                        </div>
+                        <p>15 acres of desert land with amazing starry nights and mountain views.</p>
+                        <div class="property-details">
+                            <div class="property-detail">
+                                <i class="fas fa-expand"></i>
+                                <span>15 acres</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Sunny climate</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-mountain"></i>
+                                <span>Mountain views</span>
+                            </div>
+                            <div class="property-detail">
+                                <i class="fas fa-road"></i>
+                                <span>Paved access</span>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <a href="property-detail.html" class="btn">View Details</a>
+                            <button class="btn-outline">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="pagination-item"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="pagination-item active">1</a>
+                <a href="#" class="pagination-item">2</a>
+                <a href="#" class="pagination-item">3</a>
+                <a href="#" class="pagination-item">4</a>
+                <a href="#" class="pagination-item"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Property -->
+    <section class="featured-property">
+        <div class="container featured-container">
+            <div class="featured-content">
+                <span class="featured-badge">Featured Listing</span>
+                <h2>Riverfront Estate Property</h2>
+                <p>This exceptional 50-acre riverfront property offers privacy, stunning views, and direct access to the river. Perfect for building your dream estate or developing a luxury retreat.</p>
+                
+                <div class="featured-details">
+                    <div class="featured-detail">
+                        <i class="fas fa-expand"></i>
+                        <span>50 acres</span>
+                    </div>
+                    <div class="featured-detail">
+                        <i class="fas fa-water"></i>
+                        <span>1,200 ft river frontage</span>
+                    </div>
+                    <div class="featured-detail">
+                        <i class="fas fa-tree"></i>
+                        <span>Mature trees</span>
+                    </div>
+                    <div class="featured-detail">
+                        <i class="fas fa-home"></i>
+                        <span>Build ready</span>
+                    </div>
+                </div>
+                
+                <p class="property-price" style="color: white; font-size: 2rem;">$495,000</p>
+                
+                <a href="property-detail.html" class="btn">View Full Details</a>
+            </div>
+            
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Featured Property">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>TerraVista Lands</h3>
+                    <p>Specializing in premium land listings and helping clients find their perfect property for over 15 years.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="properties.html">Properties</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Resources</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Land Street, Property City, PC 12345</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@terravistalands.com</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on new properties and market insights.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TerraVista Lands. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        });
+        
+        // Price range slider
+        const priceSlider = document.getElementById('price');
+        const priceValue = document.getElementById('priceValue');
+        
+        priceSlider.addEventListener('input', function() {
+            const value = parseInt(this.value).toLocaleString();
+            priceValue.textContent = `$${value}`;
+        });
+        
+        // Favorite property button
+        const favoriteButtons = document.querySelectorAll('.btn-outline');
+        
+        favoriteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.color = '#e74c3c';
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.style.color = '';
+                }
+            });
+        });
+        
+        // Filter form submission
+        document.getElementById('filterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Filters applied! Showing matching properties.');
+        });
+        
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.property-card, .pagination, .featured-property');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
